@@ -1,20 +1,79 @@
 # Goal
-Review Important python concepts
+Refresh basic Python syntax – including variables, printing, and imports.
 
-## Functions
+Practice fundamental programming concepts – such as loops, conditionals, functions, and list manipulation.
+
+Review Markdown notation – for creating bullet points, bold/italics, and embedding LaTeX.
+
+Learn basic plotting – using libraries like NumPy and Matplotlib.
+
+Understand formatted printing – limiting decimal places and using Python’s f-strings.
+
+Build familiarity with Jupyter/Colab notebooks – running cells, fixing broken code, and restarting runtimes.
+# Overview
+
+
+## Fixer-Upper
+Use this for every colab notebook
 ```python
-i = 0
-while i <= 10:
-  if i % 2 == 0:
-    print(i)
-    i+=1
-  else:
-    i+=1
+import matplotlib.pyplot as plt
+import numpy as np
+import math
+```
+## Markdown
+In Python we can use Bold Italics and Latex for markdown text
+
+## Formatted Printing
+```python
+myratio = 10/3
+print(f"{myratio:.2f}")
+```
+The following shows an example of how to use f strings to properly format and print statements and will be useful in the future.
+
+## Lists
+The following shows us how to index lists in python
+```python
+fib = [1,2,3,5,8,13,21,34,55,84]
+# Print the second entry in the list fib.
+fib[1]
+# Print the last entry in the list fib.
+fib[-1]
+# How many entries are there in the fib list?
+len(fib)
+
 ```
 
+## Loops
+The following will show 2 examples of loops in python
+```python
+i=0
+while i<=10:
+  print(i)
+  i+=2
 
-# Overview
-Learning to plot Position, Velocity, and Acceleration functions in python
+i=0
+for i in range(0,11,2):
+  print(I)
+
+
+```
+
+##Conditionals
+Conditionals in python are <=,>=,==, and if else statements
+An example of an if statement is
+```python
+x = 10
+if x > 5:
+    print(f"x = {x} is greater than 5")
+else:
+    print(f"x = {x} is NOT greater than 5")
+
+
+```
+## Functions
+See below for how to write a function in python
+
+## Learning to plot Position, Velocity, and Acceleration functions in python
 
 Our function is written as follows:
 
