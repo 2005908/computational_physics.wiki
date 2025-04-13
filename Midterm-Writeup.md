@@ -1,29 +1,23 @@
-# Your Title Here  
-Your Name
+# Midterm Write-up
+Chester Gould
 
 ## 1. INTRODUCTION
-- **Overview & Motivation**
-  - Explain why ski jumps are an important phenomenon to model.
-  - Describe the significance of computational modeling in understanding ski jump dynamics.
-  - Introduce the Lake Placid ski jump, mentioning any unique features or challenges it presents.
-- **Project Purpose**
-  - State that the goal is to model both the sliding phase down the incline and the subsequent jump.
-  - Outline how the simulation is divided (e.g., sliding phase, jump phase with/without aerodynamic forces, angle effects).
+Skii jumps are a great sport to study for computational physics, mainly due to the lack of variables that play into it. Unlike other olympic sports such as soccer, or basketball. The main forces that apply to a good skii jump come down to gravitational and aerodynamic effects. This makes Skii jumping essential to model computationally since it provides the insight to skiiers on how to optimize their skii jumps. Using computational physics we can model  the skiiers jump before they perform it, and maximize their performance.
+
+We can model the skiiers jump by using the Euler method, The Euler method approximates the position of the skiier by small time steps, and an acceleration function that we determine using the known forces acting on the skiier.
+
+For our model we are using the local Olympic skii jump in Lake Placid, it is very steep and high speeds can be easily accomplished.
 
 ## 2. PART 1: SLIDING DOWN THE INCLINE
 
 ### 2.1 Model and Forces
-- **Free-Body Diagram (FBD)**
-  - Insert the FBD image of the skier on the ramp.
-  - List the forces depicted in the diagram:
-    - Gravitational force (mg)
+  - ![image](https://github.com/user-attachments/assets/d3724ccf-95c5-42d7-bfb1-0d7d3e6a6b36)
+  - Forces depicted in the diagram:
+    - Gravitational force (Fg)
     - Normal force (perpendicular to the surface)
-    - Frictional force (if applicable) or note if friction is simplified/negligible.
-- **Derivation of Equations**
-  - Write the derivation steps using Newton’s second law:
-    - \( a_x = g \sin\theta \) (or the equivalent equation including friction if used)
-    - \( a_y = -g \cos\theta \)
-  - Identify all assumptions (e.g., constant cross-sectional area, neglecting rotational effects, simple friction model).
+    - Frictional force (Ff)
+    - Force of Air resistance (FAR)
+  - 
 
 ### 2.2 Analysis: Sliding Down the Incline
 - **Computational Approach**
