@@ -52,74 +52,50 @@ For our model we are using the local Olympic skii jump in Lake Placid, it is ver
 
 ### 3.3 Jumping without Lift and Drag
 -![image](https://github.com/user-attachments/assets/f867ee1d-2a86-4c6d-96ed-92e3810011da)
- The following plots are for the skii jump without any drag or lift
+
+-The following plots are for the skii jump without any drag or lift
 As we can see when we negate lift and drag our plots become linear, this is because our horizontal acceleration is not incorporated leaving us with a graph solely dependent on only gravity.
 ### 3.4 The Effect of Drag on the Trajectory of the Skier
-- **Simulation Setup**
-  - Introduce a non-zero drag coefficient while keeping lift at zero.
-- **Results and Plots**
-  - Insert the new trajectory plot and corresponding 3x2 plot.
+- ![image](https://github.com/user-attachments/assets/0c17b6c3-8bd4-4f13-9672-2a3aec3325be)
+
 - **Outcome Analysis**
-  - Report how the landing position changes (e.g., a shorter jump compared to the no-drag case).
-  - Explain the effect of drag on the jump length and overall dynamics.
+  - As we can see when we introduce drag the distance that the skiier does not change at all however our velocity and acceleration graphs show a major impact when compared to no drag. This means that drag plays a major factor when accounting for lift also, but drag alone only makes the skiier accelerate faster.
 
 ### 3.5 The Effect of Lift on the Trajectory of the Skier
-- **Simulation Setup**
-  - Introduce a non-zero lift coefficient while keeping drag at zero.
-- **Results and Plots**
-  - Insert the trajectory and 3x2 dynamic plots for the lift-only case.
-- **Outcome Analysis**
-  - Report the landing x-coordinate.
-  - Describe how the introduction of lift alters the trajectory and increases jump length.
+- ![image](https://github.com/user-attachments/assets/04b60263-8cc0-4dac-9f5e-cfe7a4397bf3)
+
+ - When introducing lift we see that the skiier lands at the ground at a much greater distance, meaning lift must be the main contributor to the success of a skii jump. The goal of a skii jump being to gain the greatest distance possible, only achievable by maximizing the efficiency of our lift.
+
 
 ### 3.6 Toward a More Realistic Model: Drag and Lift
-- **Simulation Setup**
-  - Combine both drag and lift forces in your simulation.
-- **Results and Plots**
-  - Insert the trajectory plot and 3x2 plot for the combined forces case.
-- **Comparative Summary Table**
-  - Create a table summarizing:
-    - Time in air
-    - Jump Length (final x position)
-  - Rows for:
-    - No drag, no lift
-    - Drag only
-    - Lift only
-    - Both drag and lift
+- ![image](https://github.com/user-attachments/assets/a7c85558-fc96-48fa-8454-0da6a4293e1f)
+
+  -As we can see when we introduce drag and lift the distance that the skiier goes increases by a whole 80m, and we can see by our velocity graphs that we instead obtain a quadratic representation of the skiier in air. We can conclude from this that the force of lift on the skiier plays a major role when it comes to skii jumping, and that the Area and mass of the skiier may actually be the main values concerning the best possible jump a skiier can get.
 - **Interpretation**
-  - Compare the results of all four cases.
-  - Discuss how realistic the combined model is relative to real-world ski jump performance.
+  - Lift and drag are what turn a skiiers velocity from a linear trajectory to a quadratic one, meaning they are the key components to a skii jump. To obtain the best possible jump we must maximize the acceleration given by lift, this can be changed by the skiier by maximizing their Area, Mass, and the drag coefficient.
 
 ## 4. THE EFFECT OF ANGLE BETWEEN THE SKIS OR ANGLE RELATIVE TO HORIZONTAL
 - **Parameter Description**
-  - Explain which angle you are modeling (angle between the skis or angle relative to the horizontal).
-- **Experimental Setup**
-  - Describe how you varied the angle in your simulation.
+  - To maximize the drag and lift of our skiier we can also take into account the angle that the skiiers skiis are to the horizontal while in air, this effects the ratio of drag and lift that the skiier experiences. In our computational analysis we accounted for alphas of (14.5,21,29, and 36.5)
 - **Results and Comparison**
-  - Insert the figure showing the impact of changing the angle on the jump trajectory.
-  - Discuss trends:
-    - How does adjusting the angle affect the time of flight?
-    - How does it impact the jump length compared to your optimal (or best) jump from Part 2?
-  - Highlight any key findings from these experiments.
+  - ![image](https://github.com/user-attachments/assets/1582b5df-8545-4aab-940d-aa81b088676a)
+  - Trends:
+    - When modeling our data we see that there is indeed a perfect ratio of drag and lift that can be achieved, this value is not a maximum or minimum and must take a highly skilled skii jumper to maximize. We found through computational analysis that this alpha was 21.5 in which we obtained the longest jump.
+    - When accounting for alpha and maximing our drag and lift ratio we discovered that it actually greatly increased the distance of our jump, further explaining our conclusion that drag and lift are the major factors that affect distance when trying to obtain the greatest distance.
 
 ## 5. SUMMARY
-- **Restate the Project Goal**
-  - Concisely restate the overall aim of modeling the ski jump.
-- **Summarize Part 1**
-  - Summarize the key findings from the sliding phase (time, velocity, and model accuracy).
-- **Summarize Part 2**
-  - Summarize the outcome of the jump phase:
-    - Effects of no drag/lift vs. with drag and/or lift.
-    - Implications of aerodynamic forces on jump performance.
-- **Summarize Part 3**
-  - Briefly state what the angle study revealed about optimizing jump distance.
-- **Future Enhancements**
-  - Suggest potential improvements for the model (e.g., more advanced friction models, time-varying coefficients, 3D simulation aspects).
+- Our goal of this project was to see how computational physics is important to the real world and can be used to model important events such as skii jumps in order to maximize the efficiency and further advance our understanding of how the real world works.
+  - For our skii jumps we wanted to use the Euler method to obtain the best most accurate way to model skii jumpers and identify the factors that play into getting the greatest jump
+- **Part 1**
+  - From part 1 we analyzed the components of the skii jump that factor in before the skiier is in air, this showed to be important since our initial values before the skiiers takeoff greatly affect the outcome of the skii jump
+- **Part 2**
+  - The skiier in air uncovered a few things:
+    - The effect of drag and lift on a skiier plays a major factor in the speed and distance that the skiier can obtain.
+    - The skiier has many factors that can be maximized in order to ensure they get the greatest jump, such as Area and Mass.
+- **Part 3**
+  - By modeling the skiier at different alphas we further revealed the importance of the lift drag ratio that the skiier must obtain when trying to obtain the greatest jump. For our model it showed an alpha of 21.5 yielded the greatest ratio for our skiier and played a major factor when determining the different variables that affect a skiier.
 
 ## 6. REFERENCES
 - **Project Notebook**
-  - Provide a link to your midterm project notebook.
-- **Additional Notebooks**
-  - Link to any supporting or related notebooks you used.
-- **External Resources**
-  - Include any textbooks, articles, or websites that were referenced for theory and methods.
+  - (https://colab.research.google.com/drive/1MRdl5q2g4zZfqoF7N4CWAJgltUsWWlH0?usp=sharing)
+
