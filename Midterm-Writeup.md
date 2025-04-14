@@ -13,76 +13,47 @@ For our model we are using the local Olympic skii jump in Lake Placid, it is ver
 ### 2.1 Model and Forces
   - ![image](https://github.com/user-attachments/assets/d3724ccf-95c5-42d7-bfb1-0d7d3e6a6b36)
   - Forces depicted in the diagram:
-    - Gravitational force (Fg)
-    - Normal force (perpendicular to the surface)
-    - Frictional force (Ff)
-    - Force of Air resistance (FAR)
-  - 
+    - Gravitational force (Fg) = mgsin(theta)
+    - Normal force (perpendicular to the surface) = mgcos(theta)
+    - Frictional force (Ff) = u(k)mgcos(theta)
+    - Force of Air resistance (FAR) = B2/m(vvx)
+  - All 4 forces are equal to ma(x), ma(y) = 0, with the only force acting in the y direction being Fn, giving us our Fn equation
+  - ax = gsin(theta)-u(k)gcos(theta)- B2/m(vvx)
 
 ### 2.2 Analysis: Sliding Down the Incline
-- **Computational Approach**
-  - Describe the numerical method used (e.g., Euler’s method or Runge-Kutta) to solve the motion equations.
-- **Block Diagram and Functions**
-  - Insert the block diagram image that outlines the computational process.
-  - Break down the role of each function:
-    - Function for computing acceleration.
-    - Function for updating position and velocity.
-    - Function for checking if the skier has reached the end of the ramp.
-- **Termination Criteria**
-  - Explain how you determine the end of the sliding phase (e.g., reaching a certain x-coordinate, the end of the ramp).
+- Using the Euler method, we first obtain a B2 parameter for our air resistance, this is dependent on Cross sectional Area, Drag coefficient value, and density of air, This B2 Function is actually our most instrumental value when we model our data since most of the rest of our computational steps do not vary and are estimates based on our B2 value. We then create an acceleration function dependent on B2 and a friction value which we input into a calculate function. Our calculate function first initializes arrays for x, vx, and time, all values which we will be outputting to our model. For each time step(we use 0.01 seconds) We estimate the position of the skiier based on its last position and the acceleration of the skiier at that exact position. For modeling skii jumps the Euler method can be proven incredibly accurate since we are taking into account the change of acceleration and velocity over time of the jump. 
 
 ### 2.3 Results: Sliding Down the Incline
-- **Plot Descriptions**
-  - Insert the simulation plots showing:
-    - Position vs. time
-    - Velocity vs. time
-    - Acceleration vs. time
-- **Key Outcomes**
-  - Report the time taken to reach the bottom of the ramp.
-  - Report the skier’s final velocity.
+-![image](https://github.com/user-attachments/assets/bd221c6e-aa74-4548-8cd1-90e647ed0ae7)
+- Values
+  - The time it takes the skiier to reach the bottom of the jump is 6.7 seconds.
+  - The skiiers final velocity was recorded as 90 m/s
 - **Validation**
-  - Compare the computed final velocity with real-world values or estimates.
-  - Discuss whether the modeled values seem realistic.
+  - In a real world skii jump we can estimate the velocity to be 30 m/s and time to be 2.5 seconds before the jump.
+  - The discrepancy in values can be explained by the skii jump at lake placid being a statistical anomaly, with a longer and faster slope.
 
 ## 3. PART 2: THE JUMP!
 
 ### 3.1 Model: The Jump
-- **Free-Body Diagram (FBD)**
-  - Insert the FBD image for the jump phase.
-  - List the forces acting during the jump:
-    - Gravitational force
-    - Drag force (explain when and how it’s applied)
-    - Lift force (explain when and how it’s applied)
+  - ![image](https://github.com/user-attachments/assets/d60622ef-75b5-419f-a643-d222eceb721e)
+  - Forces acting during the jump:
+    - Gravitational force = mg
+    - Drag force = 1/2(Cd*pair*A*v^2
+    - Lift force = 1/2(Cl*pair*A*v^2)
 - **Equations of Motion**
-  - Derive the equations for the jump phase:
-    - For a base case (no drag/lift): \( a_x = 0 \), \( a_y = -g \)
-    - Mention modifications when including drag and/or lift.
-  - State any assumptions (e.g., constant coefficients, instantaneous transition from ramp to jump).
+  - We use our same get B2 function to calculate Bl and Bd which are based on area coefficients and density.
+  - Ax = (-Bl/m)*v*vy-(Bd/m)*v*vx
+  - Ay = (-Bl/m)*v*vx-(Bd/m)*v*vy-g
+
 
 ### 3.2 Analysis: The Jump
 - **Computational Procedure**
-  - Describe how you use the final conditions from Part 1 as the initial conditions for the jump.
-  - Explain the integration method used to simulate the projectile motion.
-- **Block Diagram and Function Roles**
-  - Insert the corresponding block diagram image for the jump analysis.
-  - Outline which functions handle:
-    - Trajectory calculations
-    - Force computations
-    - Determining landing (end-of-flight condition)
+  - For the jump portion of the skii jump we use our calculated initial value and speed from part 1 as initial values and use the Euler method to calculate x,y,vx,vy,ax,ay arrays which we model the skiier while they are in air
 
 ### 3.3 Jumping without Lift and Drag
-- **Simulation Setup**
-  - Note that both drag and lift coefficients are set to zero.
-- **Results and Plots**
-  - Insert a trajectory plot showing the jump path.
-  - Insert a 3x2 plot displaying:
-    - Position (x and y)
-    - Velocity (x and y)
-    - Acceleration (x and y)
-- **Outcome**
-  - Record the final landing x-coordinate.
-  - Compare these results with theoretical expectations for projectile motion.
-
+-![image](https://github.com/user-attachments/assets/f867ee1d-2a86-4c6d-96ed-92e3810011da)
+ The following plots are for the skii jump without any drag or lift
+As we can see when we negate lift and drag our plots become linear, this is because our horizontal acceleration is not incorporated leaving us with a graph solely dependent on only gravity.
 ### 3.4 The Effect of Drag on the Trajectory of the Skier
 - **Simulation Setup**
   - Introduce a non-zero drag coefficient while keeping lift at zero.
